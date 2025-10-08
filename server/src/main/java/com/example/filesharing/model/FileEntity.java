@@ -22,6 +22,12 @@ public class FileEntity {
     @Column(nullable = false)
     private Instant uploadedAt = Instant.now();
 
+    @Column(nullable=false)
+    private Long workspaceId;
+
+    @Column(nullable=false)
+    private Long uploaderId;
+
     public Long getId() { return id; }
     public void setId(Long id) { this.id = id; }
     public String getOriginalName() { return originalName; }
@@ -34,4 +40,9 @@ public class FileEntity {
     public void setSizeBytes(Long sizeBytes) { this.sizeBytes = sizeBytes; }
     public Instant getUploadedAt() { return uploadedAt; }
     public void setUploadedAt(Instant uploadedAt) { this.uploadedAt = uploadedAt; }
+
+    public Long getWorkspaceId(){return workspaceId;} 
+    public void setWorkspaceId(Long w){this.workspaceId=w;}
+    public Long getUploaderId(){return uploaderId;} 
+    public void setUploaderId(Long u){this.uploaderId=u;}
 }

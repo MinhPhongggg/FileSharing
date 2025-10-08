@@ -23,10 +23,24 @@ public class FileStorageService {
         Files.createDirectories(this.storageDir);
     }
 
-    public FileEntity save(MultipartFile file) throws IOException {
+    // public FileEntity save(MultipartFile file) throws IOException {
+    //     String cleanName = StringUtils.cleanPath(file.getOriginalFilename());
+    //     String stored = UUID.randomUUID() + "-" + cleanName;
+    //     Path target = storageDir.resolve(stored);
+    //     Files.copy(file.getInputStream(), target, StandardCopyOption.REPLACE_EXISTING);
+
+    //     FileEntity fe = new FileEntity();
+    //     fe.setOriginalName(cleanName);
+    //     fe.setStoredName(stored);
+    //     fe.setContentType(file.getContentType());
+    //     fe.setSizeBytes(file.getSize());
+    //     return fileRepository.save(fe);
+    // }
+
+    public FileEntity saveToWorkspace(Long workspaceId, Long uploaderId, MultipartFile file) throws IOException {
         String cleanName = StringUtils.cleanPath(file.getOriginalFilename());
         String stored = UUID.randomUUID() + "-" + cleanName;
-        Path target = storageDir.resolve(stored);
+        Path target = resolveWorkspaceDir(workspaceId).resolve(stored);
         Files.copy(file.getInputStream(), target, StandardCopyOption.REPLACE_EXISTING);
 
         FileEntity fe = new FileEntity();
@@ -34,8 +48,18 @@ public class FileStorageService {
         fe.setStoredName(stored);
         fe.setContentType(file.getContentType());
         fe.setSizeBytes(file.getSize());
+        fe.setWorkspaceId(workspaceId);
+        fe.setUploaderId(uploaderId);
         return fileRepository.save(fe);
     }
 
-    public Path resolve(String storedName) { return storageDir.resolve(storedName); }
+    public Path resolve(String storedName) { 
+        return storageDir.resolve(storedName); 
+    }
+
+    public Path resolveWorkspaceDir(Long workspaceId) throws IOException {
+        Path dir = storageDir.resolve(String.valueOf(workspaceId));
+        Files.createDirectories(dir);
+        return dir;
+    }
 }
