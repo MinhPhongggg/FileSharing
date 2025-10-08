@@ -1,7 +1,14 @@
 D:\FileSharing\server\src\main\java\com\example\filesharing\config\SecurityConfig.java
 D:\FileSharing\server\src\main\java\com\example\filesharing\config\WebConfig.java
+D:\FileSharing\server\src\main\java\com\example\filesharing\controller\AuthController.java
 D:\FileSharing\server\src\main\java\com\example\filesharing\controller\FileController.java
+D:\FileSharing\server\src\main\java\com\example\filesharing\dto\AuthDtos.java
 D:\FileSharing\server\src\main\java\com\example\filesharing\FileSharingApplication.java
 D:\FileSharing\server\src\main\java\com\example\filesharing\model\FileEntity.java
+D:\FileSharing\server\src\main\java\com\example\filesharing\model\UserEntity.java
 D:\FileSharing\server\src\main\java\com\example\filesharing\repository\FileRepository.java
+D:\FileSharing\server\src\main\java\com\example\filesharing\repository\UserRepository.java
+D:\FileSharing\server\src\main\java\com\example\filesharing\security\JwtAuthFilter.java
+D:\FileSharing\server\src\main\java\com\example\filesharing\security\JwtTokenProvider.java
 D:\FileSharing\server\src\main\java\com\example\filesharing\service\FileStorageService.java
+D:\FileSharing\server\src\main\java\com\example\filesharing\service\UserService.java
